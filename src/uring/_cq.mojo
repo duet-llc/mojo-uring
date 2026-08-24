@@ -21,7 +21,7 @@ struct _CompletionQueue(Movable):
     var _cqes: Pointer[_CompletionQueueEntry, ImmUntrackedOrigin]
     var _mask: UInt32
     var _cq_mmap: _Mmap
-    var _head: UInt32
+    var _head: Atomic[UInt32]
 
     def __init__(
         out self, var cq_mmap: _Mmap, offsets: _CompletionQueueRingOffsets
@@ -48,4 +48,4 @@ struct _CompletionQueue(Movable):
         )
         self._mask = ring_mask[]
         self._cq_mmap = cq_mmap^
-        self._head = 0
+        self._head = Atomic[UInt32](0)

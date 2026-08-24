@@ -145,16 +145,17 @@ struct Uring(Movable):
 
     def _complete(mut self):
         var tail = self._cq._ktail[].load[ordering=Ordering.ACQUIRE]()
-        while self._cq._head != tail:
+        while self._cq._head.load[ordering=Ordering.RELAXED]() != tail:
             ref cqe = self._cq._cqes[
-                unsafe_offset=self._cq._head & self._cq._mask
+                unsafe_offset=self._cq._head.load[ordering=Ordering.RELAXED]()
+                & self._cq._mask
             ]
             if cqe._user_data:
                 _coro_resume_fn(_coro_from_addr(Int(cqe._user_data)))
             else:
-                self._cq._head += 1
+                _ = self._cq._head.fetch_add[ordering=Ordering.RELAXED](1)
 
-        self._cq._khead[].store[ordering=Ordering.RELEASE](self._cq._head)
+        self._cq._khead[].store[ordering=Ordering.RELEASE](tail)
 
     @always_inline
     def _schedule[
@@ -204,11 +205,14 @@ struct Uring(Movable):
         else:
             _suspend_async(submission)
 
-        ref cqe = self._cq._cqes[unsafe_offset=self._cq._head & self._cq._mask]
+        ref cqe = self._cq._cqes[
+            unsafe_offset=self._cq._head.load[ordering=Ordering.RELAXED]()
+            & self._cq._mask
+        ]
         try:
             return complete(cqe)
         finally:
-            self._cq._head += 1
+            _ = self._cq._head.fetch_add[ordering=Ordering.RELAXED](1)
 
     @always_inline
     async def nop[
