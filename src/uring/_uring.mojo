@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: Apache-2.0
 
 from std.atomic import Ordering
-from std.builtin.coroutine import AnyCoroutine, _coro_resume_fn
+from std.builtin._coroutine import AnyCoroutine, _coro_resume_fn
 from std.ffi import ErrNo, c_int, c_long, c_size_t
 from std.sys import inlined_assembly
 from std.sys.info import CompilationTarget, is_triple, size_of

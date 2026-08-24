@@ -2,7 +2,7 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
-from std.builtin.coroutine import _coro_resume_fn
+from std.builtin._coroutine import _coro_resume_fn
 from std.testing import TestSuite, assert_raises, assert_true
 
 from uring import Context, Params, Uring
