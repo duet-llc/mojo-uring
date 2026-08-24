@@ -2,7 +2,7 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
-from std.builtin.coroutine import AnyCoroutine, _coro_resume_fn
+from std.builtin._coroutine import AnyCoroutine, _coro_resume_fn
 from std.sys.info import align_of
 
 from ._coroutine import _coro_from_addr, _coro_to_addr, _suspend_async

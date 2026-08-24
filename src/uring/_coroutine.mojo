@@ -2,7 +2,7 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
-from std.builtin.coroutine import AnyCoroutine
+from std.builtin._coroutine import AnyCoroutine
 from std.sys import inlined_assembly
 from std.sys.info import size_of
 
